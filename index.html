@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light" />
+<meta name="description" content="Deník startupů Dineleci – otevřené crowdfundingové kampaně na Republic Europe, Crowdcube, Wefunderu, Invesdoru a SeedBlinku. Údaje ověřeny 26. 12. 2026." />
+<link rel="icon" href="data:," />
+<title>Deník startupů | Dineleci</title>
+<style>
+  * { box-sizing: border-box; }
+  :root{
+    --text:#1a2233; --dim:#6b7686; --border:#e3e9f2;
+    --accent:#1464d8; --accent-soft:#eaf2fd; --green:#178a4c; --orange:#c26a00;
+  }
+  html{ -webkit-text-size-adjust:100%; }
+  body{
+    margin:0; background:#ffffff; color:var(--text);
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+    padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+  }
+  button,input{ font:inherit; min-height:2.25rem; }
+  button{ cursor:pointer; }
+  a{ color:var(--accent); }
+  main{ max-width:48rem; margin:0 auto; padding:0 1rem 2.5rem; }
+  header{ padding-top:1.5rem; }
+  .logo-wrap{ width:10rem; height:2.9rem; overflow:hidden; }
+  .logo{ display:block; width:15.6rem; height:auto; max-width:none; margin:-1.5rem 0 0 -2.8rem; }
+  h1{ margin:1rem 0 0; font-size:1.875rem; line-height:1.2; letter-spacing:-.01em; }
+  .intro{ margin:.5rem 0 0; font-size:1rem; line-height:1.6; color:var(--dim); }
+  .counts{ margin-top:1.25rem; display:flex; flex-wrap:wrap; align-items:flex-end; gap:.5rem 1.5rem; }
+  .total{ margin:0; font-size:1rem; font-weight:500; }
+  .total strong{ font-size:2.25rem; line-height:1; color:var(--accent); }
+  .per-platform{ margin:0; padding-bottom:.25rem; font-size:.875rem; color:var(--dim); }
+  .verified{
+    display:inline-flex; align-items:center; gap:.45rem; margin-top:1rem;
+    background:var(--accent-soft); color:var(--accent); font-weight:600; font-size:.875rem;
+    padding:.45rem .9rem; border-radius:999px;
+  }
+  .verified::before{ content:""; width:.5rem; height:.5rem; border-radius:50%; background:var(--green); flex:none; }
+  .disclaimer{ margin:.75rem 0 0; font-size:.75rem; line-height:1.6; color:var(--dim); }
+  .filters{ margin-top:1.5rem; }
+  .chip-row{ display:flex; flex-wrap:wrap; gap:.5rem; }
+  .chip{
+    border:0; border-radius:999px; padding:.35rem .9rem;
+    background:var(--accent-soft); color:var(--accent);
+    font-size:.875rem; font-weight:500;
+  }
+  .chip[aria-pressed="true"]{ background:var(--accent); color:#fff; }
+  .search-row{ margin-top:.75rem; display:flex; }
+  .search-row input{
+    flex:1; min-width:0; border:1px solid var(--border); border-radius:999px;
+    padding:.45rem 1rem; font-size:.875rem; color:var(--text); background:#fff;
+  }
+  .search-row input:focus{ outline:2px solid var(--accent); outline-offset:1px; }
+  .result-line{ margin:.9rem 0 0; font-size:.8125rem; color:var(--dim); }
+  article{ border-bottom:1px solid var(--border); padding:1.25rem 0; }
+  article h2{ margin:0; font-size:1.25rem; line-height:1.3; }
+  .sector{ margin:.25rem 0 0; font-size:.875rem; color:var(--dim); }
+  .badges{ margin-top:.5rem; display:flex; flex-wrap:wrap; gap:.375rem; font-size:.75rem; font-weight:500; }
+  .badge{ border-radius:999px; padding:.25rem .625rem; background:#f1f3f7; color:var(--dim); }
+  .badge.platform{ background:var(--accent-soft); color:var(--accent); }
+  .badge.yc{ background:#fff3e0; color:#9a5b00; }
+  .badge.open{ background:#e7f5ec; color:var(--green); }
+  .badge.soon{ background:#fdf0e2; color:var(--orange); }
+  .what{ margin:.75rem 0 0; font-size:1rem; line-height:1.6; }
+  .advantage{ margin:.5rem 0 0; font-size:.875rem; line-height:1.6; }
+  .note{ margin:.5rem 0 0; font-size:.875rem; line-height:1.6; color:var(--orange); }
+  dl{ margin:1rem 0 0; display:grid; grid-template-columns:1fr 1fr; gap:.75rem 1rem; }
+  @media (min-width:640px){ dl{ grid-template-columns:1fr 1fr 1fr; } }
+  dt{ font-size:.75rem; font-weight:500; color:var(--dim); }
+  dd{ margin:.15rem 0 0; font-size:.875rem; line-height:1.45; overflow-wrap:anywhere; }
+  dd.missing{ color:var(--dim); }
+  .progress{ margin-top:.75rem; }
+  .progress-track{ height:.5rem; border-radius:999px; background:var(--border); overflow:hidden; }
+  .progress-fill{ height:100%; border-radius:999px; background:var(--accent); }
+  .progress-label{ margin:.25rem 0 0; font-size:.75rem; color:var(--dim); }
+  .campaign-link{
+    display:inline-flex; align-items:center; min-height:2.25rem; margin-top:1rem;
+    background:var(--accent); color:#fff; text-decoration:none;
+    border-radius:999px; padding:.35rem 1rem; font-size:.875rem; font-weight:600;
+  }
+  .empty{ padding:2.5rem 0; text-align:center; color:var(--dim); }
+  footer{ margin-top:2.5rem; border-top:1px solid var(--border); padding-top:1.5rem; }
+  footer h2{ margin:0; font-size:1.125rem; }
+  footer p{ font-size:.875rem; line-height:1.6; color:var(--dim); }
+  footer ul{ margin:.75rem 0 0; padding:0; list-style:none; }
+  footer li{ font-size:.875rem; line-height:1.6; margin-top:.5rem; }
+  footer li a{ font-weight:600; text-decoration:none; display:inline-block; padding:.2rem 0; }
+  footer li span{ color:var(--dim); }
+  .risk{ margin-top:1.5rem; font-size:.75rem; }
+  @media print{
+    .filters,.campaign-link{ display:none; }
+    article{ break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo-wrap"><img class="logo" src="data:image/png;base64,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" alt="Dineleci" width="1250" height="400" /></div>
+    <h1>Deník startupů</h1>
+    <p class="intro">Startupy, do kterých se právě dá investovat přes crowdfundingové platformy. U každého je jednoduše napsané, co dělá, v čem má výhodu a kolik stojí vstup.</p>
+
+    <div class="counts">
+      <p class="total"><strong>29</strong> otevřených startupů v deníku</p>
+      <p class="per-platform">Republic Europe: 10 · Crowdcube: 5 · Wefunder: 12 · Invesdor: 1 · SeedBlink: 1</p>
+    </div>
+
+    <p class="verified">Údaje ověřeny 26. 12. 2026</p>
+    <p class="disclaimer">Údaje jsou z veřejných stránek kampaní. Co platforma veřejně neuvádí, je označené jako „neuvedeno“. Investice do startupů je riziková — můžete přijít o všechny vložené peníze.</p>
+  </header>
+
+  <section class="filters" aria-label="Filtry">
+    <div class="chip-row" id="platform-chips" role="group" aria-label="Filtrovat podle platformy"></div>
+    <div class="search-row">
+      <input type="search" id="search" placeholder="Hledat startup, obor, zemi…" aria-label="Hledat v deníku" />
+    </div>
+    <p class="result-line" id="result-line" aria-live="polite"></p>
+  </section>
+
+  <section id="list" aria-label="Seznam startupů"></section>
+  <p class="empty" id="empty" hidden>Nic tu neodpovídá vybranému filtru. Zkuste jinou platformu nebo hledaný text.</p>
+
+  <footer>
+    <h2>Další platformy</h2>
+    <p>Menší a specializované platformy, které deník zatím neprochází automaticky.</p>
+    <ul>
+      <li><a href="https://capitalcell.com/" target="_blank" rel="noreferrer">Capital Cell ↗</a> <span>— Biotech a zdraví, španělská licence platná i pro Česko.</span></li>
+      <li><a href="https://sowefund.com/" target="_blank" rel="noreferrer">Sowefund ↗</a> <span>— Francouzské startupy.</span></li>
+      <li><a href="https://www.tudigo.co/" target="_blank" rel="noreferrer">Tudigo ↗</a> <span>— Francouzské malé firmy a startupy.</span></li>
+      <li><a href="https://mamacrowd.com/" target="_blank" rel="noreferrer">Mamacrowd ↗</a> <span>— Italské startupy.</span></li>
+      <li><a href="https://www.startengine.com/" target="_blank" rel="noreferrer">StartEngine ↗</a> <span>— Americké startupy.</span></li>
+      <li><a href="https://republic.com/" target="_blank" rel="noreferrer">Republic (USA) ↗</a> <span>— Americká verze Republicu.</span></li>
+    </ul>
+    <p class="risk">Investice do startupů je riziková — můžete přijít o všechny vložené peníze. Údaje jsou z veřejných stránek kampaní, ověřeno 26. 12. 2026. U některých kampaní na Republic Europe (britské EIS) není ověřené, zda přijímají investory z Česka — uvidíte to až po přihlášení na platformě. U amerického Wefunderu si před investicí ověřte, zda kampaň přijímá investory z Česka.</p>
+  </footer>
+</main>
+
+<script>
+var STARTUPS = [
+{name:"Nextkidney",platform:"Invesdor",sector:"Zdravotní technologie · Nizozemsko",what:"Přenosný přístroj Neokidney (asi 10 kg) na domácí dialýzu ledvin, aby pacienti nemuseli jezdit do nemocnice.",advantage:"175+ patentů, záruky odběru přes €16 mil. a velké nizozemské a francouzské pojišťovny mezi podporovateli.",valuation:"€119,3 mil. před investicí",finances:"Zatím bez tržeb; v roce 2026 proběhlo 500 klinických ošetření, čeká na certifikace CE/FDA.",min:"€275",closing:"13. 1. 2027",raised:"€2 853 400 (439 investorů), cíl €2,5–4,8 mil.",url:"https://www.invesdor.com/rounds/2e786f53-0c5b-44d2-812f-c529c7c93ab9#/"},
+{name:"LPPFusion",platform:"Wefunder",sector:"Energie / fúze · USA",what:"Malé fúzní generátory, které mají vyrábět čistou energii bez fosilních paliv.",advantage:"Tvrdí, že dosáhli plazmatu přes 2 miliardy stupňů; patenty po celém světě.",valuation:"$106,7 mil. před investicí",finances:"Historicky získali přes $12 mil.",min:"$100",closing:"14. 1. 2027",raised:"$341 365 (330 investorů)",url:"https://wefunder.com/lppfusion"},
+{name:"Rejuvenate Bio",platform:"Wefunder",sector:"Biotech · USA",what:"Genové terapie jednorázovou injekcí proti stárnutí a chronickým nemocem; začíná u zvířat.",advantage:"Spoluzakladatelem je slavný genetik George Church; partnerem je Merck Animal Health.",valuation:"$59,4 mil. před investicí",finances:"Nasmlouvané milníky přes $130 mil.",min:"$250",closing:"29. 1. 2027",raised:"$10 716 204 z cíle $13 000 000 (1 631 investorů)",url:"https://wefunder.com/rejuvenatebio"},
+{name:"bluShift Aerospace",platform:"Wefunder",sector:"Vesmír · USA",what:"Rakety na ekologické hybridní palivo pro vynášení malých nákladů a obranné účely.",advantage:"Technologie už letěla a má za sebou přes 275 testů motorů.",valuation:"$30 mil. strop (SAFE)",finances:null,min:"$250",closing:"26. 2. 2027",raised:"$2 541 311 (823 investorů)",url:"https://wefunder.com/blushiftaerospace"},
+{name:"Epibone",platform:"Wefunder",sector:"Biotech · USA",what:"Pěstuje živou kost a chrupavku z vlastních kmenových buněk pacienta pro transplantace.",advantage:"Jediná firma s povolením FDA testovat na lidech kostní i chrupavkové štěpy z kmenových buněk; 11+ patentových rodin.",valuation:"$122 mil. před investicí",finances:null,min:"$250",closing:"26. 2. 2027",raised:"$2 293 864 (263 investorů)",url:"https://wefunder.com/epibone"},
+{name:"Namecoach",platform:"Wefunder",sector:"Umělá inteligence / hlas · USA",what:"Hlasová AI, která učí systémy správně vyslovovat jména lidí.",advantage:"Velká ověřená databáze výslovností; investovaly Founders Fund a StartX.",valuation:"$37,0 mil. před investicí",finances:"Opakované tržby (ARR) $4 mil., hrubá marže 90 %.",min:"$100",closing:"30. 4. 2027",raised:"$8 151 175 (475 investorů)",url:"https://wefunder.com/namecoach"},
+{name:"Riemann Computing",platform:"Wefunder",sector:"Umělá inteligence / deep tech · USA",what:"Patentovaná technologie stlačování dat, která má zlevnit provoz AI datových center.",advantage:"Patenty citované IBM a Red Hatem; slibuje snížení nákladů až o 90 %.",valuation:"$39 mil. strop (SAFE)",finances:null,min:"$100",closing:"30. 4. 2027",raised:"$203 590 (221 investorů)",url:"https://wefunder.com/riecomp"},
+{name:"Target Arm",platform:"Wefunder",sector:"Robotika / obrana · USA",what:"Systém, který sám vypouští a zachytává drony z jedoucích vozidel.",advantage:"Přes 10 kontraktů s americkou armádou a výběr do programu NATO DIANA 2027.",valuation:"$125 mil. před investicí",finances:"Přes $5 mil. financování z grantů a kontraktů.",min:"$500",closing:"30. 4. 2027",raised:"$125 000 (32 investorů)",url:"https://wefunder.com/targetarm"},
+{name:"Yummy Future",platform:"Wefunder",sector:"Robotika · USA",yc:"Y Combinator S19",what:"Robotické kavárny — automat, který sám připraví kávu a nápoje v obchodech a kancelářích.",advantage:"Prošel Y Combinatorem; už prodal přes 213 000 objednávek ve 3 provozovnách.",valuation:"$73 mil. strop (SAFE)",finances:"Celkové tržby $1 735 848, 213 291 objednávek, 3 provozovny.",min:null,closing:"30. 4. 2027",raised:"$2 302 833 (138 investorů)",url:"https://wefunder.com/yummy"},
+{name:"Logicdialog",platform:"Republic Europe",sector:"Umělá inteligence / software · Velká Británie",soon:true,what:"Hlasový AI asistent pro velké firmy v regulovaných oborech — banky, úřady. Zvládá hovory se zákazníky místo operátorů.",advantage:"Používá ho už britská vláda, Europcar a Raiffeisen Bank.",note:"Britská kampaň (EIS) — není ověřené, zda přijímá investory z Česka.",valuation:"£5,0 mil. před investicí",finances:"Tržby +60 % za poslední rok, ARR +91 % leden–říjen 2026.",min:null,closing:"končí brzy",raised:"£748 422 z cíle £500 002 (393 investorů)",percent:149,url:"https://europe.republic.com/logicdialog1"},
+{name:"SUNFLY",platform:"Republic Europe",sector:"Potraviny · Estonsko",soon:true,what:"Potraviny ze slunečnicových semínek bez alergenů — náhrada ořechů a arašídů pro lidi s alergiemi.",advantage:"Prodává už ve více než 1 400 obchodech ve 12 zemích a rychle roste.",valuation:"€11 mil. před investicí",finances:"Růst tržeb 280 % meziročně.",min:null,closing:"končí brzy",raised:"€231 250 z cíle €270 000 (53 investorů)",percent:85,url:"https://europe.republic.com/sunfly"},
+{name:"Verv Energy",platform:"Republic Europe",sector:"Energie / umělá inteligence · Velká Británie",soon:true,what:"AI systém, který řídí vytápění a klimatizaci velkých budov tak, aby spotřebovaly mnohem méně energie.",advantage:"Patentovaná technologie a už nasmlouvané zakázky za £1,8 mil.; mezi klienty je i Amazon.",note:"Britská kampaň (EIS) — není ověřené, zda přijímá investory z Česka.",valuation:"£15,0 mil. před investicí",finances:"Nasmlouvané budoucí tržby £1,8 mil.",min:null,closing:"končí brzy",raised:"£816 752 z cíle £350 010 (315 investorů)",percent:233,url:"https://europe.republic.com/verv-energy3"},
+{name:"WeShort",platform:"Republic Europe",sector:"Filmy a streaming · Itálie",soon:true,what:"Streamovací platforma s krátkými prémiovými filmy a seriály; AI pomáhá vybírat, které tituly mají šanci na úspěch.",advantage:"Přes 3 700 filmů v nabídce a více než 3 miliony zhlédnutí.",valuation:"€5 mil. před investicí",finances:"Tržby asi €650 tis. za posledních 12 měsíců.",min:null,closing:"končí brzy",raised:"€477 110 z cíle €407 500 (75 investorů)",percent:117,url:"https://europe.republic.com/weshort"},
+{name:"Airthium",platform:"Wefunder",sector:"Energie / deep tech · Francie / USA",yc:"Y Combinator S17",what:"Průmyslová tepelná čerpadla, která umí ohřát až na 250 °C a nahradit tak plynové kotle v továrnách.",advantage:"Prošel Y Combinatorem; grant €3,8 mil. od francouzské agentury ADEME a placený pilotní zákazník.",valuation:"$25 mil. strop (SAFE)",finances:"Získali přes $6,5 mil. a grant €3,8 mil.",min:null,closing:null,raised:"$507 758 (425 investorů)",url:"https://wefunder.com/airthium"},
+{name:"Axiom Biosciences",platform:"Wefunder",sector:"Biotech · USA",what:"Léčby, které pomáhají mozku se zotavit po poranění — u novorozenců i dospělých.",advantage:"8 federálních grantů, 4 speciální označení FDA a probíhající klinické testy.",valuation:"$96 mil. před investicí",finances:"Získali $21 mil. financování a 8 federálních grantů.",min:null,closing:null,raised:"$1 404 175 (128 investorů)",url:"https://wefunder.com/axiombiosciences"},
+{name:"Bito",platform:"Wefunder",sector:"Umělá inteligence / vývoj softwaru · USA",what:"AI nástroj, který pomáhá programátorům a AI agentům rozumět velkým kódovým základnám.",advantage:"Zakladatelé už jednu firmu úspěšně prodali (PubMatic); zkouší ho firmy z Fortune 500.",valuation:"$90 mil. strop (SAFE)",finances:"ARR $600 tis.; dříve získali přes $10 mil. od fondů.",min:null,closing:null,raised:"$3 679 655 (462 investorů)",url:"https://wefunder.com/bito"},
+{name:"Cycling District",platform:"Republic Europe",sector:"Sport / volný čas · Portugalsko",what:"Cyklistická studia a vyjížďky s AI trenérem, který připravuje trénink na míru.",advantage:"Přes 3 000 členů, 35 000 proběhlých lekcí a první otevřená franšíza.",note:"Investice formou konvertibilního úvěru.",valuation:null,finances:"3 000+ členů, 35 000+ lekcí.",min:null,closing:"zbývá asi 11 dní",raised:"€249 330 z cíle €300 000 (23 investorů)",percent:83,url:"https://europe.republic.com/cycling-district"},
+{name:"Different Dog",platform:"Republic Europe",sector:"Potraviny pro psy · Velká Británie",what:"Čerstvé krmivo pro psy na předplatné, vařené z kvalitních surovin a dovážené domů.",advantage:null,note:"Britská kampaň (EIS) — není ověřené, zda přijímá investory z Česka. Podrobnosti kampaně nejsou veřejně uvedené.",valuation:"£30,0 mil. před investicí",finances:null,min:null,closing:null,raised:null,url:"https://europe.republic.com/different-dog4.md"},
+{name:"Everrati",platform:"Republic Europe",sector:"Elektromobily · Velká Británie",what:"Přestavuje slavná klasická auta na elektromobily a svou technologii licencuje dalším firmám.",advantage:"31 aut dodaných nebo ve výrobě a velká poptávka firemních zákazníků.",note:"Britská kampaň (EIS) — není ověřené, zda přijímá investory z Česka.",valuation:"£34,5 mil. před investicí",finances:"Celkové tržby £7,8 mil. za dobu existence.",min:null,closing:"zbývá asi 26 dní",raised:"£1 628 340 z cíle £1 600 009 (73 investorů)",percent:101,url:"https://europe.republic.com/everrati"},
+{name:"Glassless",platform:"Republic Europe",sector:"Zdraví / technologie · Itálie",what:"Software, který přizpůsobí obrazovku mobilu vašemu zraku, abyste na něj viděli i bez brýlí na čtení.",advantage:"Vybrali je do programů OPPO a Samsungu; řešení pro stárnoucí populaci.",note:"Investice formou konvertibilního úvěru.",valuation:null,finances:"Dosud získali asi €230 tis. od investorů a z grantů.",min:null,closing:"zbývá asi 11 dní",raised:"€54 610 z cíle €200 000 (24 investorů)",percent:27,url:"https://europe.republic.com/glassless"},
+{name:"GRUPPOMIMO",platform:"Crowdcube",sector:"Restaurace · Francie",what:"Síť 17 italských restaurací ve třech zemích.",advantage:"Zisková firma: v roce 2025 vydělala €2,4 mil. (EBITDA).",valuation:"€35 mil. před investicí",finances:"Tržby €75 mil. od roku 2021, EBITDA €2,4 mil. v roce 2025.",min:null,closing:"zbývá asi 5 dní",raised:"€116 871 (224 investorů)",url:"https://www.crowdcube.eu/companies/gruppomimo/pitches/qBkkwl"},
+{name:"Kinderpedia",platform:"SeedBlink",sector:"Vzdělávání / software · Rumunsko",secondary:true,what:"AI systém pro řízení škol — známky, docházka i komunikace s rodiči v jedné aplikaci.",advantage:"Funguje od roku 2018 a už vydělává; prodává školám v regionu.",note:"Sekundární prodej: kupujete podíl od dřívějšího investora. Podmínky jsou vidět až po přihlášení.",valuation:null,finances:null,min:"€1 003,03",closing:null,raised:null,url:"https://secondaries.seedblink.com/invest/kinderpedia/12"},
+{name:"Kostüme",platform:"Crowdcube",sector:"Sportovní oblečení · Velká Británie",what:"Výkonnostní sportovní oblečení prodávané jen na předobjednávky v dávkách — nevyrábí nic do zásoby.",advantage:"Zákazníci ve 41 zemích a 57 % tržeb od vracejících se zákazníků.",valuation:"£4,5 mil. před investicí",finances:"Trojciferný růst tržeb, zákazníci ve 41 zemích.",min:null,closing:"zbývá asi 5 dní",raised:"£27 352 (57 investorů)",url:"https://www.crowdcube.eu/companies/kostume/pitches/bk58Vl"},
+{name:"Naali",platform:"Crowdcube",sector:"Zdraví · Francie",what:"Přírodní produkty se šafránem proti stresu a na lepší spánek — bonbóny, prášky a čaje.",advantage:"Prodává ve více než 1 700 partnerských lékárnách a má přes 200 000 zákazníků.",note:"Investice formou konvertibilního úvěru.",valuation:null,finances:"Tržby €13 mil. v roce 2025, 200 000+ zákazníků.",min:null,closing:"zbývá asi 4 dny",raised:"€205 250 (628 investorů), celé kolo €1,2 mil.",url:"https://www.crowdcube.eu/companies/naali/pitches/qnD7vZ"},
+{name:"Pie",platform:"Crowdcube",sector:"Umělá inteligence / daně · Irsko",what:"Bezplatný AI software na daňové přiznání pro britské živnostníky, s placenou pomocí odborníků.",advantage:"170 tisíc stažení a přes 75 000 aktivních uživatelů; tržby se od roku 2024 každý rok ztrojnásobily.",valuation:"€22 mil. před investicí",finances:"Tržby rostou na trojnásobek ročně od roku 2024; 75 000+ aktivních uživatelů.",min:null,closing:"právě spuštěno",raised:"€62 765 (109 investorů), celé kolo €120 tis.",url:"https://www.crowdcube.eu/companies/pietax/pitches/boWONb"},
+{name:"Prosper",platform:"Crowdcube",sector:"Fintech · Velká Británie",what:"Spoření s vysokým úrokem a levné investování pro movitější klienty, vše v jedné aplikaci.",advantage:"Spravuje přes £550 mil. klientských peněz a dříve do něj investovaly fondy a16z, Fuel a MMC.",valuation:"£41,9 mil. před investicí",finances:"Spravovaný majetek přes £550 mil. (+27 % za rok), přes 16 000 zákazníků.",min:null,closing:"zbývá asi 13 dní",raised:"£240 124 (257 investorů), celé kolo £5,5 mil.",url:"https://www.crowdcube.eu/companies/prosper/pitches/bvoe1q"},
+{name:"Qi Digital",platform:"Republic Europe",sector:"Fintech · Velká Británie",what:"Umožňuje obchodníkům přijímat platby kryptoměnami a stablecoiny přes běžné platební brány.",advantage:"Přes partnera Cardstream se může dostat k více než 10 000 obchodníkům.",note:"Britská kampaň (EIS) — není ověřené, zda přijímá investory z Česka.",valuation:"£24,9 mil. před investicí",finances:null,min:null,closing:"zbývá asi 4 dny",raised:"£47 950 z cíle £80 001 (13 investorů)",percent:59,url:"https://europe.republic.com/qi-digital"},
+{name:"RISE Robotics",platform:"Wefunder",sector:"Robotika · USA",what:"Elektrické pohonné jednotky, které nahrazují hydrauliku v těžkých strojích — čistší a přesnější než olejové systémy.",advantage:"Přes 20 patentů a podpora Techstars a MIT Engine.",valuation:"$62,1 mil. před investicí",finances:"Tržby přes $10 mil.",min:null,closing:null,raised:"$19 378 210 (3 377 investorů)",url:"https://wefunder.com/riserobotics"},
+{name:"The Luminaire",platform:"Republic Europe",sector:"Cestování · Velká Británie",what:"Luxusní cestování s odborníky — zájezdy vedené lidmi, kteří danému oboru opravdu rozumí.",advantage:"Vracející se zákazníci tvoří přes 60 % prodejů.",note:"Britská kampaň (EIS) — není ověřené, zda přijímá investory z Česka.",valuation:"£7,2 mil. před investicí",finances:"Prodeje £2,4 mil. v roce 2026 do dneška.",min:"£31,23",closing:"zbývá asi 19 dní",raised:"£327 322 z cíle £300 027 (42 investorů)",percent:109,url:"https://europe.republic.com/the-luminaire"}
+];
+
+var PLATFORMS = ["Vše","Republic Europe","Crowdcube","Wefunder","Invesdor","SeedBlink"];
+var activePlatform = "Vše";
+var query = "";
+
+function esc(s){
+  return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+}
+function norm(s){
+  return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+function countFor(p){
+  if(p === "Vše") return STARTUPS.length;
+  return STARTUPS.filter(function(s){ return s.platform === p; }).length;
+}
+function field(label, value){
+  var missing = !value;
+  return "<div><dt>" + esc(label) + "</dt><dd" + (missing ? ' class="missing"' : "") + ">" +
+    esc(missing ? "neuvedeno" : value) + "</dd></div>";
+}
+function card(s){
+  var badges = '<span class="badge platform">' + esc(s.platform) + "</span>";
+  if(s.yc) badges += '<span class="badge yc">' + esc(s.yc) + "</span>";
+  if(s.secondary) badges += '<span class="badge">sekundární prodej</span>';
+  badges += s.soon
+    ? '<span class="badge soon">končí brzy</span>'
+    : '<span class="badge open">otevřená</span>';
+
+  var html = '<article aria-label="Startup ' + esc(s.name) + '">';
+  html += "<h2>" + esc(s.name) + "</h2>";
+  html += '<p class="sector">' + esc(s.sector) + "</p>";
+  html += '<div class="badges">' + badges + "</div>";
+  html += '<p class="what">' + esc(s.what) + "</p>";
+  html += '<p class="advantage"><strong>Výhoda: </strong>' + esc(s.advantage || "neuvedeno") + "</p>";
+  if(s.note) html += '<p class="note">' + esc(s.note) + "</p>";
+  html += "<dl>" +
+    field("Valuace", s.valuation) +
+    field("Minimum investice", s.min) +
+    field("Kampaň končí", s.closing) +
+    field("Finance", s.finances) +
+    field("Už vybráno", s.raised) +
+    field("Ověřeno", "26. 12. 2026") +
+    "</dl>";
+  if(typeof s.percent === "number"){
+    html += '<div class="progress" aria-label="Vybráno ' + s.percent + ' % cíle">' +
+      '<div class="progress-track"><div class="progress-fill" style="width:' + Math.min(100, s.percent) + '%"></div></div>' +
+      '<p class="progress-label">' + s.percent + " % cíle</p></div>";
+  }
+  html += '<a class="campaign-link" href="' + esc(s.url) + '" target="_blank" rel="noreferrer" aria-label="Otevřít kampaň ' +
+    esc(s.name) + " na platformě " + esc(s.platform) + '">Otevřít kampaň ↗</a>';
+  html += "</article>";
+  return html;
+}
+function renderChips(){
+  document.getElementById("platform-chips").innerHTML = PLATFORMS.map(function(p){
+    return '<button type="button" class="chip" data-platform="' + esc(p) + '" aria-pressed="' +
+      (p === activePlatform) + '">' + esc(p) + " (" + countFor(p) + ")</button>";
+  }).join("");
+  var chips = document.querySelectorAll("#platform-chips .chip");
+  for(var i = 0; i < chips.length; i++){
+    chips[i].addEventListener("click", function(){
+      activePlatform = this.getAttribute("data-platform");
+      renderChips();
+      renderList();
+    });
+  }
+}
+function renderList(){
+  var q = norm(query.trim());
+  var visible = STARTUPS.filter(function(s){
+    if(activePlatform !== "Vše" && s.platform !== activePlatform) return false;
+    if(q){
+      var hay = norm(s.name + " " + s.platform + " " + s.sector + " " + s.what + " " + (s.advantage || ""));
+      if(hay.indexOf(q) === -1) return false;
+    }
+    return true;
+  });
+  document.getElementById("list").innerHTML = visible.map(card).join("");
+  document.getElementById("empty").hidden = visible.length !== 0;
+  document.getElementById("result-line").textContent =
+    "Zobrazeno " + visible.length + " z " + STARTUPS.length + " startupů" +
+    (activePlatform !== "Vše" ? " · platforma " + activePlatform : "") +
+    (query.trim() ? ' · hledání „' + query.trim() + '“' : "");
+}
+document.getElementById("search").addEventListener("input", function(){
+  query = this.value;
+  renderList();
+});
+renderChips();
+renderList();
+</script>
+</body>
+</html>
